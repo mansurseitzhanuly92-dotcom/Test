@@ -217,7 +217,7 @@
       draw: g => P(g.line(cur.map(q => [q.d, q.analyte])), '--s2') + P(g.line(cur.map(q => [q.d, q.total])), '--s1')
         + (p.bg !== 'none' ? P(`M${g.X(pts.length ? Math.min(...pts, 0) : -span * 0.5)} ${g.Y(pts.length > 1 ? M.specAt(m.spectrum, l, pts[0]) : bgv)}L${g.X(pts.length ? Math.max(...pts, 0) : span * 0.5)} ${g.Y(pts.length > 1 ? M.specAt(m.spectrum, l, pts[1]) : bgv)}`, '--s3') : '')
         + pts.map(d => dot(g.X(d), g.Y(M.specAt(m.spectrum, l, d)), '--s3')).join('')
-        + seen.map((n, i) => `<text class="k" x="${Math.max(g.L + 4, Math.min(g.W - 4, g.X(n.d)))}" y="${g.T + 4 + 15 * i}" text-anchor="${g.X(n.d) > g.W - 110 ? 'end' : g.X(n.d) < g.L + 90 ? 'start' : n.d < 0 ? 'end' : 'start'}">${n.el} ${F(l.wl + n.d / 1000, 3)}</text>`).join(''),
+        + seen.map((n, i) => `<text class="k" x="${Math.max(g.L + 4, Math.min(g.W - 4, g.X(n.d + (n.d < 0 || n.d > span - 40 ? -1.4 : 1.4) * l.fwhm)))}" y="${g.T + 18 + 16 * i}" text-anchor="${g.X(n.d) > g.W - 110 ? 'end' : g.X(n.d) < g.L + 90 ? 'start' : n.d < 0 ? 'end' : 'start'}">${n.el} ${F(l.wl + n.d / 1000, 3)}</text>`).join(''),
       tip: v => { const a = M.specAt(m.spectrum, l, v); return `${F(l.wl + v / 1000, 3)} нм\nПроба: ${short(a)} имп/с`; }
     });
     $('k-spec').innerHTML = key([['--s1', 'Проба целиком'], ['--s2', `Только ${l.el}`], ...(p.bg !== 'none' ? [['--s3', 'Принятый фон']] : [])]);
