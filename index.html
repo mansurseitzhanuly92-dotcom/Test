@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Симулятор ICP-OES 5900</title>
+<meta name="claude:search" content="Учебный симулятор атомно-эмиссионного спектрометра ICP-OES на русском языке. Анимированная схема прибора от пробы до детектора, настройки метода, спектр, градуировка и расчёт ошибки результата. Содержит случаи с методическими ошибками, которые нужно найти и исправить. Другие названия: тренажёр ИСП-АЭС, ICP-OES simulator.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="stage">
+  <div class="wrap">
+    <div class="top">
+      <h1>Симулятор ICP-OES 5900</h1>
+      <div>
+        <select id="mode" aria-label="Режим работы"></select>
+        <button id="copy" type="button">Копировать протокол</button>
+        <button id="undo" type="button">Отменить</button>
+        <button id="reset" type="button">Сбросить</button>
+      </div>
+    </div>
+    <div class="scroll" tabindex="0" aria-label="Схема прибора"><svg id="scene" viewBox="0 0 1240 470" role="group" aria-label="Схема спектрометра: узлы можно выбирать"></svg></div>
+    <div class="play">
+      <button id="run" type="button">Пауза</button>
+      <div class="phases" id="phases"></div>
+      <span id="clock"></span>
+    </div>
+  </div>
+</header>
+<main>
+  <section class="wrap case" id="case" hidden></section>
+  <section class="verdict">
+    <div class="wrap vgrid">
+      <div aria-live="polite">
+        <h2 id="vtitle"></h2>
+        <div class="big" id="found"></div>
+        <div class="stat" id="verdict"></div>
+        <div class="facts" id="facts"></div>
+        <ul class="alarms" id="alarms"></ul>
+      </div>
+      <div id="diag"></div>
+    </div>
+  </section>
+  <div class="wrap work">
+    <form id="controls" aria-label="Параметры метода"></form>
+    <div>
+      <div class="charts" id="charts"></div>
+      <section class="lines">
+        <h2>Все линии этой пробы при тех же настройках</h2>
+        <p class="note">Если две линии одного элемента расходятся, ищите наложение или нелинейность. Нажмите на линию, чтобы разобрать её подробно.</p>
+        <div class="scroll" id="table"></div>
+      </section>
+    </div>
+  </div>
+</main>
+<footer class="end">
+  <div class="wrap">
+    <div>
+      <h2>Проверка метода перед серией</h2>
+      <ul>
+        <li>По две линии на элемент, спектр просмотрен на реальной пробе.</li>
+        <li>Добавка в пробу найдена в пределах, заданных вашей методикой.</li>
+        <li>Проба и её разбавление в 5 раз дают согласованный результат.</li>
+        <li>Контрольный стандарт стоит после градуировки, через каждые 10–20 проб и в конце.</li>
+        <li>Холостая после самой концентрированной пробы возвращается к фону.</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Границы модели</h2>
+      <ul>
+        <li>Это независимый учебный симулятор, не продукт Agilent. Его числа нельзя переносить в рабочий метод.</li>
+        <li>Направления эффектов следуют физике: баланс Саха и Больцмана, форма линии, перенос аэрозоля. Величины заданы по порядку.</li>
+        <li>Показаны только основные соседние линии. Полный список смотрите в библиотеке линий прибора.</li>
+        <li>Раздел обзоров в SVDV принят равным 500 нм. На приборе его задают настройки метода.</li>
+        <li>Допустимые диапазоны расходов и мощности сверяйте с руководством к вашему прибору.</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+<div class="tip" id="tip" hidden></div>
+<script src="js/model.js"></script>
+<script src="js/cases.js"></script>
+<script src="js/scene.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

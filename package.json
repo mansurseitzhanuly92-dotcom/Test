@@ -1,0 +1,7 @@
+{
+  "name": "icp-oes-simulator",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Учебный симулятор ICP-OES спектрометра (по мотивам Agilent 5900 SVDV)",
+  "scripts": { "test": "node --test test/model.test.js", "start": "npx --yes serve ." }
+}
